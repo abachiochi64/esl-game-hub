@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Word Arena</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="game-shell" class="game-shell" tabindex="0" aria-label="Word Arena game">
+      <header class="hud" aria-label="Game status and sentence progress">
+        <div class="hud-top-row">
+          <div class="hud-brand">
+            <h1 class="hud-title">Word Arena</h1>
+            <span id="hud-mode-label" class="hud-meta">Round 1 · Easy</span>
+          </div>
+
+          <div class="hud-status">
+            <div id="hearts-display" class="hearts-display" aria-label="3 of 3 hearts remaining"></div>
+            <div class="hud-actions">
+              <button id="sound-toggle-btn" class="hud-btn" type="button" aria-pressed="true">Sound: On</button>
+              <button id="menu-btn" class="hud-btn" type="button">Difficulty</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sentence-bar">
+          <div id="model-sentence-row" class="model-sentence-row">
+            <span class="sentence-label">Model:</span>
+            <div id="model-words" class="model-words"></div>
+          </div>
+
+          <div class="built-sentence-row">
+            <div class="built-left">
+              <span class="sentence-label">Built:</span>
+              <div id="built-words" class="built-words" aria-live="polite">
+                <span class="built-placeholder">Defeat the first word to begin…</span>
+              </div>
+            </div>
+            <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="arena-stage" aria-label="Playable arena">
+        <canvas id="arena-canvas" width="800" height="460"></canvas>
+
+        <!-- Start / Difficulty Overlay -->
+        <div id="start-overlay" class="overlay">
+          <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="start-title">
+            <h2 id="start-title" class="overlay-title">Word Arena</h2>
+            <p class="overlay-copy">
+              Move around the arena and hit each word monster in the right order to build the sentence.
+            </p>
+
+            <div class="difficulty-group" role="radiogroup" aria-label="Select difficulty">
+              <button id="mode-easy-btn" class="mode-btn is-selected" type="button" data-mode="easy" aria-pressed="true">
+                <strong>Easy</strong>
+                <span>Shows model sentence &amp; highlights next word</span>
+              </button>
+              <button id="mode-hard-btn" class="mode-btn" type="button" data-mode="hard" aria-pressed="false">
+                <strong>Hard</strong>
+                <span>Hides model sentence &amp; highlights</span>
+              </button>
+            </div>
+
+            <p class="controls-hint">
+              Move: WASD or Arrow keys · Attack: Space (or use on-screen buttons)
+            </p>
+
+            <div class="overlay-actions">
+              <button id="start-btn" class="btn-primary" type="button">Start Round</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory Overlay -->
+        <div id="win-overlay" class="overlay is-hidden">
+          <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <h2 id="win-title" class="overlay-title is-win">Sentence Complete!</h2>
+            <p class="overlay-copy">You defeated every word in the right order.</p>
+            <p id="win-sentence" class="result-sentence"></p>
+            <div class="overlay-actions">
+              <button id="play-again-btn" class="btn-primary" type="button">Play again</button>
+              <button id="win-difficulty-btn" class="btn-secondary" type="button">Change mode</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="lose-overlay" class="overlay is-hidden">
+          <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+            <h2 id="lose-title" class="overlay-title is-lose">Out of Hearts</h2>
+            <p class="overlay-copy">
+              The word monsters bumped into you three times. Dodge around them and slash the next word!
+            </p>
+            <div class="overlay-actions">
+              <button id="retry-btn" class="btn-primary" type="button">Retry</button>
+              <button id="lose-difficulty-btn" class="btn-secondary" type="button">Change mode</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls-deck" aria-label="Touch and keyboard controls">
+        <div class="dpad" aria-label="Directional movement pad">
+          <button class="touch-btn dpad-up" type="button" data-dir="up" aria-label="Move up">&#9650;</button>
+          <button class="touch-btn dpad-left" type="button" data-dir="left" aria-label="Move left">&#9664;</button>
+          <button class="touch-btn dpad-down" type="button" data-dir="down" aria-label="Move down">&#9660;</button>
+          <button class="touch-btn dpad-right" type="button" data-dir="right" aria-label="Move right">&#9654;</button>
+        </div>
+
+        <div class="keyboard-legend">
+          <strong>WASD / Arrows</strong> to move · <strong>Space</strong> to slash
+        </div>
+
+        <button id="attack-btn" class="touch-btn attack-btn" type="button" aria-label="Attack with energy slash">
+          Attack
+        </button>
+      </footer>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
